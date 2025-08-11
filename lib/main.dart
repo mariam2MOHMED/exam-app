@@ -7,8 +7,9 @@ import 'core/utils/shared_prefrence.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  //await SharedPreferencesUtils.init();
- // AppConstants.userToken = await SharedPreferencesUtils.getData(key: AppConstants.token);
+  await SharedPreferencesUtils.init();
+  AppConstants.userToken =
+  await SharedPreferencesUtils.getData(key: "token") ;
 
   await configureDependencies();
   runApp( OnlineExamApp());

@@ -5,6 +5,7 @@ import 'package:online_exam_app/core/common/widgets/loading_animation_widget.dar
 import 'package:online_exam_app/core/di/di.dart';
 import 'package:online_exam_app/core/theme/app_colors.dart';
 import 'package:online_exam_app/core/theme/styles.dart';
+import 'package:online_exam_app/core/utils/app_constants.dart';
 import 'package:online_exam_app/features/Auth/presentation/views/widgets/custom_btn_widget.dart';
 import 'package:online_exam_app/features/Auth/presentation/views/widgets/custom_txt_field_widget.dart';
 import 'package:online_exam_app/features/profile/data/models/request/edit_profile_request.dart';
@@ -12,10 +13,14 @@ import 'package:online_exam_app/features/profile/view/controller/profile_cubit.d
 import 'package:online_exam_app/features/profile/view/controller/profile_states.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});@override
+   ProfileScreen({super.key});
+
+  @override
   Widget build(BuildContext context) {
+    var controller=TextEditingController();
     return BlocProvider(
-      create: (context) => getIt<ProfileCubit>()..getProfileData("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NzNmMDRkNTU1NGIzMjg5MTJlNTYyYyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzUzOTY1MDUzfQ.tFst6Bd4vq2XaSofakBIlFCWqg9X59riQEJFqMKXe34"),
+      create: (context) => getIt<ProfileCubit>()..getProfileData(
+AppConstants.userToken!),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: BlocConsumer<ProfileCubit, ProfileStates>(
@@ -44,7 +49,8 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 50.r,
-                        backgroundImage: NetworkImage(
+                        backgroundImage:
+                        NetworkImage(
                             "https://cdni.iconscout.com/illustration/free/thumb/women-web-developer-with-laptop-2040890-1721886.png"),
                       ),
                       Container(
@@ -94,7 +100,8 @@ class ProfileScreen extends StatelessWidget {
                     text: state.GetuserEntity!.email
                   ),),
                 SizedBox(height: 16.h,),
-                CustomTxtFieldWidget(hintTxt: "", label: "Password",
+                CustomTxtFieldWidget(hintTxt: "", lab
+                  el: "Password",
                   controller: TextEditingController(
                     text: state.GetuserEntity!.role
                   ), isPassword: true,),
@@ -107,9 +114,10 @@ class ProfileScreen extends StatelessWidget {
                 SizedBox(height: 24.h,),
                 CustomBtnWidget(txt: "Update",
                   onPressed: () {
+                  //here is problem
                   context.read<ProfileCubit>().
-                  updateProfile("", EditProfileRequest(
-                     lastName: state.GetuserEntity!.lastName
+                  updateProfile(AppConstants.userToken!, EditProfileRequest(
+                     lastName:controller.text
                   ));
                   },)
               ],

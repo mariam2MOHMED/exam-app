@@ -26,7 +26,6 @@ class ExamonSubjectDto {
     return _$ExamonSubjectDtoToJson(this);
   }
 }
-
 @JsonSerializable()
 class Metadata {
   @JsonKey(name: "currentPage")
@@ -86,8 +85,12 @@ class Exams {
     return _$ExamsToJson(this);
   }
   ExamEntity toEntity()=>ExamEntity(
-    id: Id,title: title,numberOfQuestions: numberOfQuestions,
-    subjectId: subject,active: active,createdAt: createdAt,
+    id: Id,
+    title: title,
+    numberOfQuestions: numberOfQuestions,
+    subjectId: subject,
+    active: active,
+    createdAt: createdAt,
     duration: duration,
   );
 }

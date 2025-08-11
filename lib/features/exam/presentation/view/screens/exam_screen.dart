@@ -4,13 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:online_exam_app/core/common/widgets/loading_animation_widget.dart';
 import 'package:online_exam_app/core/di/di.dart';
 import 'package:online_exam_app/core/theme/app_colors.dart';
+import 'package:online_exam_app/core/utils/app_constants.dart';
 import 'package:online_exam_app/features/exam/domain/entity/exam_entity.dart';
 import 'package:online_exam_app/features/exam/presentation/controller/exam_cubit/explore_cubit.dart';
 import 'package:online_exam_app/features/exam/presentation/view/widgets/alert_time_dialog.dart';
 import 'package:online_exam_app/features/exam/presentation/view/widgets/question_item.dart';
-
 import '../../../../../core/theme/styles.dart';
-
 class ExamScreen extends StatefulWidget {
    ExamScreen({super.key,this.examEntity});
   ExamEntity? examEntity;
@@ -22,11 +21,12 @@ class _ExamScreenState extends State<ExamScreen> {
   var controller = PageController();
 @override
   Widget build(BuildContext context) {
+
     return BlocProvider(
       create: (context) => getIt.get<ExploreCubit>()
         ..questionsByExam(
-         widget.examEntity!.id!,
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NzNmMDRkNTU1NGIzMjg5MTJlNTYyYyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzUzNjU1NzU3fQ.kgqCfdi8S9d1xL2a9uRK6J01K7xfTIdwqvIPaKNIsJE",
+        widget.examEntity!.id!,
+          AppConstants.userToken!,
         ),
       child: Scaffold(
           appBar: AppBar(
@@ -41,8 +41,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   GestureDetector(
                       onTap: (){
                         showDialog(context: context,
-                            barrierDismissible: false,
-                            builder: (context)=>AlertTimeDialog());
+                            barrierDismissible: false, builder: (context)=>AlertTimeDialog());
                       },
                       child: Image.asset("assets/images/timer.png")),
                   SizedBox(width: 10.w,),
@@ -54,7 +53,7 @@ class _ExamScreenState extends State<ExamScreen> {
               ),
             ],
           ),
-          body:BlocConsumer<ExploreCubit,ExploreState>(builder: (context,state){
+          body:BlocBuilder<ExploreCubit,ExploreState>(builder: (context,state){
             if(state.isLoadingQuestionByexam==true){
               return LoadingAnimationComponemt();
             }
@@ -62,19 +61,19 @@ class _ExamScreenState extends State<ExamScreen> {
               return Center(child:
           Text(state.errorMessagequestions.toString()));
             }
-  return  PageView.builder(
+
+            return  PageView.builder(
                 itemCount: state.questions.length,
                 controller: controller,
                 onPageChanged: (index) {
                   currentPage = index;
-                  setState(() {
-
-                  }); // Handle page change if needed
+                  setState(() {}); // Handle page change if needed
                 },
                 itemBuilder: (context, index) {
                   return QuestionItem(
                     questionEntity:state.questions[index],
                     onBack: () {
+
                       controller.previousPage
                         (duration: Duration(milliseconds: 500),
                           curve: Curves.easeIn);
@@ -86,13 +85,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   },);
                 });
           },
-              listener: (context,state){
-
-              })
-
-
-
-      ),
-    );
+          ),
+    ));
   }
 }

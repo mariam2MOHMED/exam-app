@@ -45,6 +45,7 @@ Future<SubjectDto>getAllSubjects
 @GET(AppConstants.examBySubjectsEndPoint)
   Future<ExamonSubjectDto>ExamBySubjects
       (
+
     @Query("subject")String id,
     @Header(AppConstants.token)String token);
 //is this function right?

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:online_exam_app/core/di/di.dart';
 import 'package:online_exam_app/core/routing/app_routes.dart';
@@ -24,27 +25,19 @@ class SubjectScreen extends StatefulWidget {
 }
 
 class _SubjectScreenState extends State<SubjectScreen> {
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-  }
+
+
   @override
   Widget build(BuildContext context) {
     var searchController = TextEditingController();
     return BlocProvider(
       create: (context) {
         final cubit = getIt.get<ExploreCubit>();
-        final token = AppConstants.userToken;
 
-        if (token != null && token.isNotEmpty) {
-          cubit.getAllSubjects(token);
-        } else {
-          cubit.getAllSubjects(
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NzNmMDRkNTU1NGIzMjg5MTJlNTYyYyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzUzNTIzMzY1fQ.2uycAuNcOFY0IHB5eFuoKUuGEM9j3IP2foAocYsqBAA");
-        }
 
-        return cubit;
+
+        return cubit..getAllSubjects(
+        AppConstants.userToken!);
       },
       child: Padding(
         padding: EdgeInsets.symmetric(

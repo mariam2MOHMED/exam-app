@@ -54,6 +54,8 @@ import '../../features/profile/data/data_source/profile_data_source_impl.dart'
     as _i853;
 import '../../features/profile/data/repos/profile_repo_impl.dart' as _i1072;
 import '../../features/profile/domain/repos/profile_repo.dart' as _i1007;
+import '../../features/profile/domain/use_case/edit_profile_use_case.dart'
+    as _i99;
 import '../../features/profile/domain/use_case/get_profile_use_case.dart'
     as _i114;
 import '../../features/profile/view/controller/profile_cubit.dart' as _i6;
@@ -129,6 +131,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i385.QuestionsByExamUseCase>(
       () => _i385.QuestionsByExamUseCase(gh<_i804.ExploreRepo>()),
     );
+    gh.factory<_i99.EditProfileUseCase>(
+      () => _i99.EditProfileUseCase(gh<_i1007.ProfileRepo>()),
+    );
     gh.factory<_i114.GetProfileUseCase>(
       () => _i114.GetProfileUseCase(gh<_i1007.ProfileRepo>()),
     );
@@ -147,7 +152,10 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i6.ProfileCubit>(
-      () => _i6.ProfileCubit(gh<_i114.GetProfileUseCase>()),
+      () => _i6.ProfileCubit(
+        gh<_i114.GetProfileUseCase>(),
+        gh<_i99.EditProfileUseCase>(),
+      ),
     );
     return this;
   }

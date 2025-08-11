@@ -60,7 +60,7 @@ class ExamBasedOnSubject extends StatelessWidget {
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                    return InkWell(
+                    return GestureDetector(
                       onTap: (){
                         Navigator.of(context).push(MaterialPageRoute(builder: (context){
                           return StartExam(

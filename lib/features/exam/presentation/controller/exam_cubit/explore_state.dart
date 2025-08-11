@@ -51,7 +51,8 @@ isLoadingQuestionByexam: isLoadingQuestionByexam??this.isLoadingQuestionByexam,
     subjects,
     errorMessageSubjects,
     errorMessageExams,
-    errorMessageSubjects,isLoadingexamOnSubjects
+    errorMessageSubjects,
+    isLoadingexamOnSubjects,isLoadingQuestionByexam,questions,errorMessagequestions
   ];
  }
 

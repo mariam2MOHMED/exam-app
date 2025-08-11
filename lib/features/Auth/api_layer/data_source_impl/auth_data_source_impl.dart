@@ -16,6 +16,8 @@ import '../../data/data_source/auth_data_source.dart';
 import '../../data/models/request/forget_password_request.dart';
 import '../../data/models/request/reset_password_request.dart';
 import '../../data/models/request/verfiy_password_request.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 @Injectable(as: AuthDataSource)
 class AuthDataSourceImpl implements AuthDataSource{
  final ApiService _apiService;
@@ -30,11 +32,9 @@ try{
 
 
   if(response.message=="success"){
-    await SharedPreferencesUtils.getData(
-      key: AppConstants.token,
-    );
-    print("Request Email: ${request.email}");
-    print("Request Password: ${request.password}");
+    final storage = FlutterSecureStorage();
+    await SharedPreferencesUtils.saveData(key: AppConstants.token, value: response.token);
+   AppConstants.userToken=response.token!;
     return right(response);
   }
 else{
@@ -71,7 +71,7 @@ on ServerException catch(error){
     // TODO: implement verfiyPassword
    try{
      var response=await _apiService.verfiyPassword(request);
-     if(response.status=="Success"){
+     if(response.status=="success"){
        return right(response);
      }else{
        return left(ServerFailure(message:"Code is not correct" ));
@@ -103,8 +103,7 @@ try{
 
       if(response.message=="success"){
         await SharedPreferencesUtils.saveData(key: AppConstants.token, value: response.token);
-        AppConstants.userToken = response.token;
-
+        AppConstants.userToken=response.token!;
         return right(response);
       }else{
         return left(ServerFailure(message: response.message!));

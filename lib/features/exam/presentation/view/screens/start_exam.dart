@@ -17,6 +17,7 @@ class StartExam extends StatelessWidget {
   ];
    String? image;
 ExamEntity? examEntity;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,7 +66,8 @@ ExamEntity? examEntity;
                      width: 2.5.w,height:24.h ,
                      color: AppColors.blue[5],
                    ),
-                   Text("${examEntity!.numberOfQuestions} Question",style: Styles.style16.copyWith(
+                   Text("${examEntity!.numberOfQuestions} Question",
+                     style: Styles.style16.copyWith(
                        color: AppColors.gray
                    ),),
 

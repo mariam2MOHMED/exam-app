@@ -43,10 +43,11 @@ return ApiErrorResults(error.toString());
   Future<ApiResults<List<QuestionEntity>>> questionsByExam
       (String id, String token) async{
    try{
+     print("before call");
      final response=await _apiService.questionsByExam(id, token);
-
+     print("after call ${response.questions![0].question}");
  List<QuestionEntity>questions=response.questions?.map((e)=>e.toEntity()).toList()??[];
-
+     print("after call ${questions![0].question}");
  return ApiSuccessResults(questions);
 
 
