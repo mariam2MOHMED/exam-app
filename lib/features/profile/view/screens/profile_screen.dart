@@ -13,14 +13,14 @@ import 'package:online_exam_app/features/profile/view/controller/profile_cubit.d
 import 'package:online_exam_app/features/profile/view/controller/profile_states.dart';
 
 class ProfileScreen extends StatelessWidget {
-   ProfileScreen({super.key});
+  ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var controller=TextEditingController();
+    var controller = TextEditingController();
     return BlocProvider(
-      create: (context) => getIt<ProfileCubit>()..getProfileData(
-AppConstants.userToken!),
+      create: (context) =>
+          getIt<ProfileCubit>()..getProfileData(AppConstants.userToken!),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: BlocConsumer<ProfileCubit, ProfileStates>(
@@ -28,20 +28,19 @@ AppConstants.userToken!),
             // TODO: implement listener
           },
           builder: (context, state) {
-          //  var cubit=context.read<ProfileCubit>();
-            if(state.isLoadingGetUser==true ){
+            //  var cubit=context.read<ProfileCubit>();
+            if (state.isLoadingGetUser == true) {
               return LoadingAnimationComponemt();
             }
-            if(state.errorMessageGetUser!=null ){
-              return Center(child:
-              Text(state.errorMessageGetUser!),);
+            if (state.errorMessageGetUser != null) {
+              return Center(child: Text(state.errorMessageGetUser!));
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 24.h,),
-                Text("Profile", style: Styles.style20,),
-                SizedBox(height: 24.h,),
+                SizedBox(height: 24.h),
+                Text("Profile", style: Styles.style20),
+                SizedBox(height: 24.h),
                 Align(
                   alignment: Alignment.center,
                   child: Stack(
@@ -51,75 +50,96 @@ AppConstants.userToken!),
                         radius: 50.r,
                         backgroundImage:
                         NetworkImage(
-                            "https://cdni.iconscout.com/illustration/free/thumb/women-web-developer-with-laptop-2040890-1721886.png"),
+                          "https://cdni.iconscout.com/illustration/free/thumb/women-web-developer-with-laptop-2040890-1721886.png",
+                        ),
                       ),
                       Container(
                         width: 24.w,
                         height: 24.h,
                         decoration: BoxDecoration(
-                            color: AppColors.blue[40],
-                            borderRadius: BorderRadius.circular(6.r)
+                          color: AppColors.blue[40],
+                          borderRadius: BorderRadius.circular(6.r),
                         ),
-                        child: Center(child: Icon(Icons.
-                        camera_alt_outlined,
-                          size: 14.sp,
-                          color: AppColors.white,)),
-                      )
+                        child: Center(
+                          child: Icon(
+                            Icons.camera_alt_outlined,
+                            size: 14.sp,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                SizedBox(height: 20.h,),
-                CustomTxtFieldWidget(hintTxt: "", label: "User Name",
+                SizedBox(height: 20.h),
+                CustomTxtFieldWidget(
+                  hintTxt: "",
+                  label: "User Name",
                   controller: TextEditingController(
-                    text: state.GetuserEntity!.username??
-                      ""
-                  ),),
-                SizedBox(height: 16.h,),
+                    text: state.GetuserEntity!.username ?? "",
+                  ),
+                ),
+                SizedBox(height: 16.h),
                 Row(
                   children: [
                     Expanded(
                       child: CustomTxtFieldWidget(
-                        hintTxt: "", label: "First Name",
+                        hintTxt: "",
+                        label: "First Name",
                         controller: TextEditingController(
-                          text: state.GetuserEntity!.firstName
-                        ),),
+                          text: state.GetuserEntity!.firstName,
+                        ),
+                      ),
                     ),
-                    SizedBox(width: 16.w,),
+                    SizedBox(width: 16.w),
                     Expanded(
                       child: CustomTxtFieldWidget(
-                        hintTxt: "", label: "Last Name",
+                        hintTxt: "",
+                        label: "Last Name",
                         controller: TextEditingController(
-                          text: state.GetuserEntity!.lastName
-                        ),),
+                          text: state.GetuserEntity!.lastName,
+                        ),
+                      ),
                     ),
                   ],
                 ),
-                SizedBox(height: 16.h,),
-                CustomTxtFieldWidget(hintTxt: "", label: "E-mail",
+                SizedBox(height: 16.h),
+                CustomTxtFieldWidget(
+                  hintTxt: "",
+                  label: "E-mail",
                   controller: TextEditingController(
-                    text: state.GetuserEntity!.email
-                  ),),
-                SizedBox(height: 16.h,),
-                CustomTxtFieldWidget(hintTxt: "", lab
-                  el: "Password",
+                    text: state.GetuserEntity!.email,
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                CustomTxtFieldWidget(
+                  hintTxt: "",
+                  label: "Password",
                   controller: TextEditingController(
-                    text: state.GetuserEntity!.role
-                  ), isPassword: true,),
+                    text: state.GetuserEntity!.role,
+                  ),
+                  isPassword: true,
+                ),
 
-                SizedBox(height: 16.h,),
-                CustomTxtFieldWidget(hintTxt: "", label: "Phone number",
-                    controller: TextEditingController(
-                      text: state.GetuserEntity!.phone
-                    )),
-                SizedBox(height: 24.h,),
-                CustomBtnWidget(txt: "Update",
+                SizedBox(height: 16.h),
+                CustomTxtFieldWidget(
+                  hintTxt: "",
+                  label: "Phone number",
+                  controller: TextEditingController(
+                    text: state.GetuserEntity!.phone,
+                  ),
+                ),
+                SizedBox(height: 24.h),
+                CustomBtnWidget(
+                  txt: "Update",
                   onPressed: () {
-                  //here is problem
-                  context.read<ProfileCubit>().
-                  updateProfile(AppConstants.userToken!, EditProfileRequest(
-                     lastName:controller.text
-                  ));
-                  },)
+                    //here is problem
+                    context.read<ProfileCubit>().updateProfile(
+                      AppConstants.userToken!,
+                      EditProfileRequest(lastName: controller.text),
+                    );
+                  },
+                ),
               ],
             );
           },

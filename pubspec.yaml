@@ -28,16 +28,17 @@ dependencies:
   equatable: ^2.0.7
   flutter_otp_text_field: ^1.5.1+1
   loading_animation_widget: ^1.3.0
-  flutter_secure_storage: ^9.2.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   injectable_generator: ^2.5.0
-  retrofit_generator: ^9.6.0
+  retrofit_generator:
+  hive_generator:
   build_runner: ^2.5.4
   json_serializable: ^6.9.5
-
   flutter_lints: ^5.0.0
 
 flutter:
@@ -45,17 +46,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-  #   - images/a_dot_ham.jpeg
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
+
 flutter_intl:
   enabled: true

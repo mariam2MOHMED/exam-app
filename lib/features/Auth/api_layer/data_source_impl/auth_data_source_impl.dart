@@ -16,7 +16,7 @@ import '../../data/data_source/auth_data_source.dart';
 import '../../data/models/request/forget_password_request.dart';
 import '../../data/models/request/reset_password_request.dart';
 import '../../data/models/request/verfiy_password_request.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 
 @Injectable(as: AuthDataSource)
 class AuthDataSourceImpl implements AuthDataSource{
@@ -32,7 +32,7 @@ try{
 
 
   if(response.message=="success"){
-    final storage = FlutterSecureStorage();
+
     await SharedPreferencesUtils.saveData(key: AppConstants.token, value: response.token);
    AppConstants.userToken=response.token!;
     return right(response);
@@ -48,7 +48,6 @@ on ServerException catch(error){
 
 }
   }
-
   @override
   Future<Either<Failure, ForgetPasswordResponse>> forgetPassword
       (ForgetPasswordRequest request) async{
